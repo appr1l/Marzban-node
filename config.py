@@ -1,3 +1,4 @@
+import uuid
 from decouple import config
 from dotenv import load_dotenv
 
@@ -14,6 +15,7 @@ XRAY_ASSETS_PATH = config("XRAY_ASSETS_PATH", default="/usr/local/share/xray")
 SSL_CERT_FILE = config("SSL_CERT_FILE", default="/var/lib/marzban-node/ssl_cert.pem")
 SSL_KEY_FILE = config("SSL_KEY_FILE", default="/var/lib/marzban-node/ssl_key.pem")
 SSL_CLIENT_CERT_FILE = config("SSL_CLIENT_CERT_FILE", default="")
+SSL_CERT_FALLBACK_DOMAIN = config("SSL_CERT_FALLBACK_DOMAIN", default=uuid.uuid4().hex)
 
 DEBUG = config("DEBUG", cast=bool, default=False)
 
