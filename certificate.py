@@ -1,11 +1,12 @@
 from OpenSSL import crypto
+from config import SSL_CERT_FALLBACK_DOMAIN
 
 
 def generate_certificate():
     k = crypto.PKey()
     k.generate_key(crypto.TYPE_RSA, 4096)
     cert = crypto.X509()
-    cert.get_subject().CN = "Gozargah"
+    cert.get_subject().CN = SSL_CERT_FALLBACK_DOMAIN
     cert.gmtime_adj_notBefore(0)
     cert.gmtime_adj_notAfter(100*365*24*60*60)
     cert.set_issuer(cert.get_subject())
